@@ -1,0 +1,30 @@
+version: "3.8"
+
+services:
+  jenkins-test:
+    image: mostafagheta/jenkins:latest
+    container_name: jenkins-test
+    restart: unless-stopped
+    volumes:
+      - ./jenkins_home:/var/jenkins_home
+    expose:
+      - "8080"
+    networks:
+      - jenkins-net
+
+  nginx:
+    image: nginx:latest
+    container_name: nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - jenkins-test
+    networks:
+      - jenkins-net
+
+networks:
+  jenkins-net:
+    driver: bridge
