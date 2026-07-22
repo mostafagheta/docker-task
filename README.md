@@ -81,7 +81,7 @@ On the first startup, Jenkins generates a one-time administrator password.
 Retrieve it by running:
 
 ```bash
-docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
+docker exec jenkins-test cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
 Copy the displayed password and paste it into the Jenkins setup page to complete the initial configuration.
