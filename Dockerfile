@@ -53,7 +53,7 @@ RUN groupadd -g 999 docker || true && usermod -aG docker jenkins
 COPY plugins.txt /usr/share/jenkins/ref/plugins.txt
 RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 
-USER root
+USER jenkins
 # docker build -t mostafagheta/jenkins:latest .
 #---------------------------------------
 #docker run -d \
